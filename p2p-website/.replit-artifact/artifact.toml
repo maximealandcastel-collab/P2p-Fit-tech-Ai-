@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/p2p-website/"
+title = "P2P FitTech AI — Website"
+version = "1.0.0"
+id = "artifacts/p2p-website"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 19399
+name = "web"
+paths = ["/p2p-website/"]
+
+[services.development]
+run = "pnpm --filter @workspace/p2p-website run dev"
+
+[services.env]
+PORT = "19399"
+BASE_PATH = "/p2p-website/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/p2p-website", "run", "build"]
+publicDir = "artifacts/p2p-website/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
